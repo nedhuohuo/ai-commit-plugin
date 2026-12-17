@@ -1,0 +1,31 @@
+<idea-plugin>
+    <id>com.aispace.aicommit</id>
+    <name>AI Commit</name>
+    <vendor>AiSpace</vendor>
+    <description><![CDATA[
+        Generate structured Git commit messages from checked changes in the Commit tool window using OpenAI-compatible AI models.
+        Supports multiple model profiles, streaming output, customizable prompts, and secure API key storage.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+                parentId="tools"
+                id="com.aispace.aicommit.settings"
+                displayName="AI Commit"
+                instance="com.aispace.aicommit.settings.AiCommitConfigurable"/>
+        <notificationGroup id="AI Commit" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="com.aispace.aicommit.GenerateCommitMessage"
+                class="com.aispace.aicommit.action.GenerateCommitMessageAction"
+                text="Generate AI Commit Message"
+                description="Generate commit message using configured AI model">
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
